@@ -1,0 +1,6 @@
+password.txt
+real_people_email_list.csv
+.env
+venv/
+__pycache__/
+.DS_Store
