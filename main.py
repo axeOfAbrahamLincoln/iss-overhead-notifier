@@ -9,9 +9,15 @@ from dotenv import load_dotenv
 
 # Load all notification recipients and convert them into dictionaries so
 # each person's location and sun-times can be stored and updated.
-EMAIL_LIST = "./people.csv"
-people_dataframe = pd.read_csv(EMAIL_LIST)
-people_to_notify = people_dataframe.to_dict(orient="records")
+RECIPIENTS_FILE = "recipients.csv"
+
+if not os.path.exists(RECIPIENTS_FILE):
+    raise SystemExit(
+        f"{RECIPIENTS_FILE} not found. Copy recipients.example.csv to " f"{RECIPIENTS_FILE} and add your recipients."
+    )
+
+recipients_dataframe = pd.read_csv(RECIPIENTS_FILE)
+people_to_notify = recipients_dataframe.to_dict(orient="records")
 
 # Gmail credentials used to send notification emails.
 load_dotenv()

@@ -1,5 +1,5 @@
 password.txt
-real_people_email_list.csv
+recipients.csv
 .env
 venv/
 __pycache__/
