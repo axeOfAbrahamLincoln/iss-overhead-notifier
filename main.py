@@ -4,6 +4,8 @@ import pandas as pd
 from zoneinfo import ZoneInfo
 import time
 import smtplib
+import os
+from dotenv import load_dotenv
 
 # Load all notification recipients and convert them into dictionaries so
 # each person's location and sun-times can be stored and updated.
@@ -12,9 +14,9 @@ people_dataframe = pd.read_csv(EMAIL_LIST)
 people_to_notify = people_dataframe.to_dict(orient="records")
 
 # Gmail credentials used to send notification emails.
-MY_EMAIL = "kormociadam@gmail.com"
-with open("password.txt") as password_file:
-    password = password_file.read().strip()
+load_dotenv()
+SENDER_EMAIL = os.getenv("EMAIL_ADDRESS")
+SENDER_PASSWORD = os.getenv("EMAIL_PASSWORD")
 
 
 def geocode_person(person):
@@ -87,9 +89,9 @@ while True:
             # Send the notification through Gmail using TLS and the account password.
             with smtplib.SMTP("smtp.gmail.com", 587) as connection:
                 connection.starttls()
-                connection.login(MY_EMAIL, password)
+                connection.login(SENDER_EMAIL, SENDER_PASSWORD)
                 connection.sendmail(
-                    from_addr=MY_EMAIL,
+                    from_addr=SENDER_EMAIL,
                     to_addrs=person["email"],
                     msg=f"Subject:ISS is above you\n\n{EMAIL_TEXT}".encode("utf-8"),
                 )
